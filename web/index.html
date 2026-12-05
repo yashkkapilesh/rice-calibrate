@@ -114,6 +114,16 @@ footer .small{margin-top:8px}
 @media (max-width:640px){.band{padding-bottom:40px}h1,.figs dd{font-size:40px}.lede{margin-top:24px}
 main section{padding-top:48px}.drop{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keyboard, touch and long-content polish. Native tool colors and visualizations are retained. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button:disabled{cursor:not-allowed;opacity:.5}
+button,input,select,textarea{font:inherit}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select{min-height:44px}
+textarea{line-height:1.5}
+@media(max-width:680px){pre{max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}button{min-height:44px}h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{button,input[type=file],.toast{display:none!important}thead{display:table-header-group}}
 </style>
 </head>
 <body>
@@ -923,7 +933,14 @@ main section{padding-top:48px}.drop{padding:16px}}
     $("warnSection").hidden = !r.dataset.warnings.length;
   }
 
-  function showError(msg) { var e = $("error"); e.textContent = msg; e.hidden = !msg; }
+  function showError(msg) {
+    var e = $("error"); e.textContent = msg; e.hidden = !msg;
+    if (msg) {
+      state.report = null;
+      $("download").disabled = true;
+      $("status").textContent = "Results unavailable. Fix the input error to refresh the report.";
+    }
+  }
 
   function update() {
     var est = state.example ? EX.estimates : state.est;
@@ -940,6 +957,7 @@ main section{padding-top:48px}.drop{padding:16px}}
       state.report = r;
       showError("");
       render(r);
+      $("download").disabled = false;
       $("status").textContent = state.example ? "Example data: a fictional product org's RICE estimates for four quarters" :
         "Your data: " + r.dataset.sources.join(" and ");
       var files = $("files"); files.textContent = "";

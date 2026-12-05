@@ -48,3 +48,9 @@ def test_js_engine_matches_python():
     assert [p["name"] for p in js["pms"]] == [g.name for g in py.by_pm]
     assert [p["verdict"] for p in js["pms"]] == [g.verdict for g in py.by_pm]
     assert [(b["n"], b["hits"]) for b in js["bins"]] == [(b.n, b.hits) for b in py.bins if b.n]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+def test_viewer_blocks_stale_exports_and_recovers():
+    subprocess.run(["node", str(ROOT / "tests" / "viewer_state.cjs"), str(ROOT)],
+                   check=True, capture_output=True, text=True, timeout=60)

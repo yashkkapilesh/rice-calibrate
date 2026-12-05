@@ -35,6 +35,7 @@ from .common import (
     ratio,
 )
 from .diagram import reliability, sheet_bounds
+from .presentation import enhance_report
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
 PLOT = 400
@@ -393,6 +394,7 @@ def _method(report: Report) -> str:
                                            for k, v in items) + "</dl>"
 
 
+@enhance_report
 def render_html(report: Report) -> str:
     g = report.overall
     advice = "".join(f"<li><h3>{e(h)}</h3><p>{e(t)}</p></li>" for h, t in report.advice)
