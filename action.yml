@@ -1,0 +1,84 @@
+name: rice-calibrate
+description: Score how well past RICE/ICE estimates matched outcomes (Brier score, impact bias) and gate on it
+author: yashkkapilesh
+branding:
+  icon: target
+  color: orange
+inputs:
+  estimates:
+    description: Path to the estimates CSV
+    required: true
+  outcomes:
+    description: Path to the outcomes CSV (leave empty if the estimates file holds actual_* columns)
+    required: false
+    default: ""
+  max-brier:
+    description: Fail if the overall Brier score is above this value (empty = no gate)
+    required: false
+    default: ""
+  max-impact-bias:
+    description: Fail if impact is over- or underestimated by more than this factor (empty = no gate)
+    required: false
+    default: ""
+  name:
+    description: Who the finding is about, e.g. "Growth team"
+    required: false
+    default: ""
+  out-dir:
+    description: Where to write the HTML, Markdown, JSON, SVG card and badge
+    required: false
+    default: rice-calibrate-report
+  anonymize:
+    description: Replace PM names with PM A, PM B... in every output
+    required: false
+    default: "false"
+  python-version:
+    description: Python version to use
+    required: false
+    default: "3.12"
+outputs:
+  brier:
+    description: Overall Brier score
+    value: ${{ steps.run.outputs.brier }}
+  impact-bias:
+    description: Overall impact bias (estimated / actual, geometric mean)
+    value: ${{ steps.run.outputs.impact_bias }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install rice-calibrate from this action's checkout
+      shell: bash
+      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Run
+      id: run
+      shell: bash
+      env:
+        RC_EST: ${{ inputs.estimates }}
+        RC_OUT: ${{ inputs.outcomes }}
+        RC_MAX_BRIER: ${{ inputs.max-brier }}
+        RC_MAX_BIAS: ${{ inputs.max-impact-bias }}
+        RC_NAME: ${{ inputs.name }}
+        RC_DIR: ${{ inputs.out-dir }}
+        RC_ANON: ${{ inputs.anonymize }}
+      run: |
+        set -euo pipefail
+        set -f
+        args=("$RC_EST")
+        if [ -n "$RC_OUT" ]; then args+=("$RC_OUT"); fi
+        args+=(--out-dir "$RC_DIR" --summary "$GITHUB_STEP_SUMMARY" -q --no-color)
+        if [ -n "$RC_NAME" ]; then args+=(--name "$RC_NAME"); fi
+        if [ "$RC_ANON" = "true" ]; then args+=(--anonymize); fi
+        if [ -n "$RC_MAX_BRIER" ]; then args+=(--max-brier "$RC_MAX_BRIER"); fi
+        if [ -n "$RC_MAX_BIAS" ]; then args+=(--max-impact-bias "$RC_MAX_BIAS"); fi
+        status=0
+        rice-calibrate "${args[@]}" || status=$?
+        python - "$RC_DIR/calibration.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        d = json.load(open(sys.argv[1], encoding="utf-8"))["overall"]
+        print(f"brier={d['brier']}")
+        print(f"impact_bias={d['impact_bias']}")
+        PY
+        exit "$status"

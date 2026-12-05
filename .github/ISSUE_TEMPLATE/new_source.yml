@@ -1,0 +1,25 @@
+name: New input format or column alias
+description: Propose an export format (Jira, Linear, Productboard, Airtable...) or a header spelling to recognise
+labels: ["input-format"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Where does the export come from?
+      placeholder: "Productboard CSV export"
+    validations:
+      required: true
+  - type: textarea
+    id: header
+    attributes:
+      label: Header row and two made-up rows
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: mapping
+    attributes:
+      label: Which columns mean what?
+      description: "e.g. 'Score confidence' is confidence on a 1-10 scale; 'Delivered impact' is actual impact."
+    validations:
+      required: true

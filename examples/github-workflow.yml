@@ -1,0 +1,24 @@
+# .github/workflows/rice-calibrate.yml
+# Every quarter (and whenever the outcomes file changes), score how well last quarter's
+# RICE estimates matched what shipped. The report lands in the job summary
+# and in rice-calibrate-report/ (upload it with your pinned upload-artifact step if you want it kept).
+name: RICE calibration
+on:
+  schedule:
+    - cron: "17 9 2 1,4,7,10 *"   # 09:17 UTC on the 2nd day of each quarter
+  push:
+    paths: ["planning/outcomes.csv"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: yashkkapilesh/rice-calibrate@v0.1.0   # pin to a commit SHA in production
+        with:
+          estimates: planning/estimates.csv
+          outcomes: planning/outcomes.csv
+          anonymize: "true"
+          max-impact-bias: "3"

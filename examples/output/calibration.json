@@ -1,0 +1,1549 @@
+{
+  "tool": "rice-calibrate",
+  "version": "0.1.0",
+  "finding": "Your team overestimates impact by 1.7×",
+  "hero": "1.7×",
+  "context": "47 shipped forecasts from 6 PMs: stated confidence averaged 78%, and 32% delivered what was promised. Their RICE scores came out 2.5× too high.",
+  "inputs": [
+    "estimates.csv",
+    "outcomes.csv"
+  ],
+  "method": "rice",
+  "settings": {
+    "tolerance": 0.8,
+    "floor": 0.25,
+    "min_forecasts": 3,
+    "method": "rice",
+    "confidence_scale": "percent",
+    "name": ""
+  },
+  "overall": {
+    "name": "All forecasts",
+    "team": "",
+    "forecasts": 47,
+    "hits": 15,
+    "mean_confidence": 0.7766,
+    "hit_rate": 0.3191,
+    "brier": 0.5202,
+    "overconfidence": 0.4574,
+    "impact_bias": 1.7344,
+    "reach_bias": 1.0782,
+    "effort_overrun": 1.3103,
+    "score_inflation": 2.4503,
+    "verdict": "overconfident"
+  },
+  "decomposition": {
+    "reliability": 0.3256,
+    "resolution": 0.0227,
+    "uncertainty": 0.2173,
+    "brier_skill": -1.3941
+  },
+  "rank_correlation": 0.6833,
+  "pending_forecasts": 4,
+  "by_pm": [
+    {
+      "name": "Marcus",
+      "team": "Growth",
+      "forecasts": 10,
+      "hits": 0,
+      "mean_confidence": 0.9,
+      "hit_rate": 0.0,
+      "brier": 0.82,
+      "overconfidence": 0.9,
+      "impact_bias": 3.0673,
+      "reach_bias": 1.1416,
+      "effort_overrun": 1.5227,
+      "score_inflation": 5.3318,
+      "verdict": "overconfident"
+    },
+    {
+      "name": "Priya",
+      "team": "Growth",
+      "forecasts": 9,
+      "hits": 1,
+      "mean_confidence": 0.7778,
+      "hit_rate": 0.1111,
+      "brier": 0.5667,
+      "overconfidence": 0.6667,
+      "impact_bias": 2.1886,
+      "reach_bias": 1.1181,
+      "effort_overrun": 1.2237,
+      "score_inflation": 2.9943,
+      "verdict": "overconfident"
+    },
+    {
+      "name": "Tomas",
+      "team": "Core",
+      "forecasts": 9,
+      "hits": 4,
+      "mean_confidence": 0.9333,
+      "hit_rate": 0.4444,
+      "brier": 0.5244,
+      "overconfidence": 0.4889,
+      "impact_bias": 1.5375,
+      "reach_bias": 1.1191,
+      "effort_overrun": 1.5686,
+      "score_inflation": 2.6989,
+      "verdict": "overconfident"
+    },
+    {
+      "name": "Lena",
+      "team": "Core",
+      "forecasts": 9,
+      "hits": 5,
+      "mean_confidence": 0.6333,
+      "hit_rate": 0.5556,
+      "brier": 0.3567,
+      "overconfidence": 0.0778,
+      "impact_bias": 1.2599,
+      "reach_bias": 1.1045,
+      "effort_overrun": 1.1645,
+      "score_inflation": 1.6205,
+      "verdict": "well calibrated"
+    },
+    {
+      "name": "Aiko",
+      "team": "Platform",
+      "forecasts": 8,
+      "hits": 5,
+      "mean_confidence": 0.575,
+      "hit_rate": 0.625,
+      "brier": 0.1975,
+      "overconfidence": -0.05,
+      "impact_bias": 1.1304,
+      "reach_bias": 0.8304,
+      "effort_overrun": 1.138,
+      "score_inflation": 1.0683,
+      "verdict": "well calibrated"
+    },
+    {
+      "name": "Sam",
+      "team": "Platform",
+      "forecasts": 2,
+      "hits": 0,
+      "mean_confidence": 0.9,
+      "hit_rate": 0.0,
+      "brier": 0.82,
+      "overconfidence": 0.9,
+      "impact_bias": 1.4142,
+      "reach_bias": 1.4837,
+      "effort_overrun": 1.118,
+      "score_inflation": 2.346,
+      "verdict": "too few forecasts"
+    }
+  ],
+  "by_team": [
+    {
+      "name": "Growth",
+      "team": "",
+      "forecasts": 19,
+      "hits": 1,
+      "mean_confidence": 0.8421,
+      "hit_rate": 0.0526,
+      "brier": 0.7,
+      "overconfidence": 0.7895,
+      "impact_bias": 2.6141,
+      "reach_bias": 1.1304,
+      "effort_overrun": 1.3729,
+      "score_inflation": 4.0568,
+      "verdict": "overconfident"
+    },
+    {
+      "name": "Core",
+      "team": "",
+      "forecasts": 18,
+      "hits": 9,
+      "mean_confidence": 0.7833,
+      "hit_rate": 0.5,
+      "brier": 0.4406,
+      "overconfidence": 0.2833,
+      "impact_bias": 1.3918,
+      "reach_bias": 1.1118,
+      "effort_overrun": 1.3515,
+      "score_inflation": 2.0913,
+      "verdict": "overconfident"
+    },
+    {
+      "name": "Platform",
+      "team": "",
+      "forecasts": 10,
+      "hits": 5,
+      "mean_confidence": 0.64,
+      "hit_rate": 0.5,
+      "brier": 0.322,
+      "overconfidence": 0.14,
+      "impact_bias": 1.1822,
+      "reach_bias": 0.9326,
+      "effort_overrun": 1.134,
+      "score_inflation": 1.2503,
+      "verdict": "overconfident"
+    }
+  ],
+  "bins": [
+    {
+      "label": "50–59%",
+      "lo": 0.5,
+      "hi": 0.6,
+      "forecasts": 13,
+      "hits": 7,
+      "mean_confidence": 0.5,
+      "hit_rate": 0.5385,
+      "ci95": [
+        0.2914,
+        0.7679
+      ]
+    },
+    {
+      "label": "80–89%",
+      "lo": 0.8,
+      "hi": 0.9,
+      "forecasts": 20,
+      "hits": 6,
+      "mean_confidence": 0.8,
+      "hit_rate": 0.3,
+      "ci95": [
+        0.1455,
+        0.519
+      ]
+    },
+    {
+      "label": "90–100%",
+      "lo": 0.9,
+      "hi": 1.0,
+      "forecasts": 14,
+      "hits": 2,
+      "mean_confidence": 1.0,
+      "hit_rate": 0.1429,
+      "ci95": [
+        0.0401,
+        0.3994
+      ]
+    }
+  ],
+  "advice": [
+    {
+      "finding": "Impact comes in 1.7× lower than estimated",
+      "fix": "Divide impact estimates by 1.7 before ranking, or ask for a comparable past launch before anyone scores impact 2 or 3."
+    },
+    {
+      "finding": "Confidence runs 46 points ahead of results",
+      "fix": "Of the 34 forecasts made at 80% or more, 8 landed. Default to 50% and go higher only with evidence: a test result, a prior launch or customer data."
+    },
+    {
+      "finding": "Work takes 1.3× the estimated effort",
+      "fix": "Effort is the RICE denominator, so this alone inflates every score by 1.3×. Add the overrun to effort before ranking."
+    },
+    {
+      "finding": "1 PM has too few resolved forecasts to judge",
+      "fix": "Sam: log outcomes for at least 3 shipped initiatives before reading individual results."
+    }
+  ],
+  "biggest_misses": [
+    {
+      "id": "FB-103",
+      "initiative": "Invite teammates nudge",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 770.0,
+        "impact": 0.0,
+        "effort": 13.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-113",
+      "initiative": "Activation email series",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 0.5,
+        "confidence": 0.5,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 5490.0,
+        "impact": 0.0,
+        "effort": 3.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-116",
+      "initiative": "Self-serve plan downgrade",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 0.5
+      },
+      "actual": {
+        "reach": 8920.0,
+        "impact": 0.0,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-119",
+      "initiative": "Weekly digest email",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 3520.0,
+        "impact": 0.0,
+        "effort": 7.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-115",
+      "initiative": "Freemium seat limit",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 870.0,
+        "impact": 0.25,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.1359,
+      "impact_ratio": 8.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-108",
+      "initiative": "Template gallery",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 5000.0,
+        "impact": 2.0,
+        "confidence": 1.0,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 5470.0,
+        "impact": 0.25,
+        "effort": 8.0
+      },
+      "hit": false,
+      "value_ratio": 0.1368,
+      "impact_ratio": 8.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-110",
+      "initiative": "Usage-based upsell",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 1120.0,
+        "impact": 0.5,
+        "effort": 2.5
+      },
+      "hit": false,
+      "value_ratio": 0.1556,
+      "impact_ratio": 6.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-104",
+      "initiative": "Pricing page redesign",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 1.0,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 4980.0,
+        "impact": 0.25,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.1556,
+      "impact_ratio": 4.0,
+      "notes": ""
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "FB-101",
+      "initiative": "Annual plan discount banner",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 2.0,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 1220.0,
+        "impact": 1.0,
+        "effort": 2.0
+      },
+      "hit": false,
+      "value_ratio": 0.5083,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-102",
+      "initiative": "Onboarding checklist",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 1.0,
+        "confidence": 0.8,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 730.0,
+        "impact": 0.5,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.4562,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-103",
+      "initiative": "Invite teammates nudge",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 770.0,
+        "impact": 0.0,
+        "effort": 13.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-104",
+      "initiative": "Pricing page redesign",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 1.0,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 4980.0,
+        "impact": 0.25,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.1556,
+      "impact_ratio": 4.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-105",
+      "initiative": "Trial extension email",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 2.0,
+        "confidence": 1.0,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 10430.0,
+        "impact": 0.5,
+        "effort": 9.5
+      },
+      "hit": false,
+      "value_ratio": 0.3259,
+      "impact_ratio": 4.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-106",
+      "initiative": "Referral credits",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 5230.0,
+        "impact": 1.0,
+        "effort": 7.5
+      },
+      "hit": false,
+      "value_ratio": 0.3269,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-107",
+      "initiative": "In-app upgrade prompt",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 2000.0,
+        "impact": 1.0,
+        "effort": 5.0
+      },
+      "hit": false,
+      "value_ratio": 0.5,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-108",
+      "initiative": "Template gallery",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 5000.0,
+        "impact": 2.0,
+        "confidence": 1.0,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 5470.0,
+        "impact": 0.25,
+        "effort": 8.0
+      },
+      "hit": false,
+      "value_ratio": 0.1368,
+      "impact_ratio": 8.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-109",
+      "initiative": "Signup with Google",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 3.0,
+        "confidence": 1.0,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 660.0,
+        "impact": 1.0,
+        "effort": 10.0
+      },
+      "hit": false,
+      "value_ratio": 0.275,
+      "impact_ratio": 3.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-110",
+      "initiative": "Usage-based upsell",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 1120.0,
+        "impact": 0.5,
+        "effort": 2.5
+      },
+      "hit": false,
+      "value_ratio": 0.1556,
+      "impact_ratio": 6.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-111",
+      "initiative": "Win-back campaign",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 860.0,
+        "impact": 3.0,
+        "effort": 2.5
+      },
+      "hit": true,
+      "value_ratio": 1.075,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-112",
+      "initiative": "Team plan comparison table",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 1470.0,
+        "impact": 2.0,
+        "effort": 5.0
+      },
+      "hit": false,
+      "value_ratio": 0.49,
+      "impact_ratio": 1.5,
+      "notes": ""
+    },
+    {
+      "id": "FB-113",
+      "initiative": "Activation email series",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 0.5,
+        "confidence": 0.5,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 5490.0,
+        "impact": 0.0,
+        "effort": 3.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-114",
+      "initiative": "Paywall on exports",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 3.0,
+        "confidence": 1.0,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 550.0,
+        "impact": 2.0,
+        "effort": 2.0
+      },
+      "hit": false,
+      "value_ratio": 0.4583,
+      "impact_ratio": 1.5,
+      "notes": ""
+    },
+    {
+      "id": "FB-115",
+      "initiative": "Freemium seat limit",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 870.0,
+        "impact": 0.25,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.1359,
+      "impact_ratio": 8.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-116",
+      "initiative": "Self-serve plan downgrade",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 0.5
+      },
+      "actual": {
+        "reach": 8920.0,
+        "impact": 0.0,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-117",
+      "initiative": "Landing page A/B framework",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 780.0,
+        "impact": 0.25,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.1625,
+      "impact_ratio": 4.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-118",
+      "initiative": "Product tour v2",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 1.0,
+        "confidence": 1.0,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 850.0,
+        "impact": 0.5,
+        "effort": 4.0
+      },
+      "hit": false,
+      "value_ratio": 0.5312,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-119",
+      "initiative": "Weekly digest email",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 3520.0,
+        "impact": 0.0,
+        "effort": 7.0
+      },
+      "hit": false,
+      "value_ratio": 0.0,
+      "impact_ratio": 2.0,
+      "notes": "Shipped, no measurable change in the target metric"
+    },
+    {
+      "id": "FB-120",
+      "initiative": "Offline mode",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 1.0,
+        "confidence": 1.0,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 1150.0,
+        "impact": 0.5,
+        "effort": 7.5
+      },
+      "hit": false,
+      "value_ratio": 0.4792,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-121",
+      "initiative": "Bulk edit",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 1.0,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 2880.0,
+        "impact": 1.0,
+        "effort": 12.0
+      },
+      "hit": true,
+      "value_ratio": 0.96,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-122",
+      "initiative": "Recurring tasks",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 3.0,
+        "confidence": 1.0,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 710.0,
+        "impact": 1.0,
+        "effort": 11.5
+      },
+      "hit": false,
+      "value_ratio": 0.2958,
+      "impact_ratio": 3.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-123",
+      "initiative": "Calendar sync",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 0.5,
+        "confidence": 1.0,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 7300.0,
+        "impact": 1.0,
+        "effort": 6.5
+      },
+      "hit": true,
+      "value_ratio": 1.825,
+      "impact_ratio": 0.5,
+      "notes": "Beat the estimate"
+    },
+    {
+      "id": "FB-124",
+      "initiative": "Dark mode",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 5000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 5180.0,
+        "impact": 1.0,
+        "effort": 3.5
+      },
+      "hit": false,
+      "value_ratio": 0.518,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-125",
+      "initiative": "Keyboard shortcuts",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 2.0,
+        "confidence": 1.0,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 6420.0,
+        "impact": 2.0,
+        "effort": 2.5
+      },
+      "hit": true,
+      "value_ratio": 0.8025,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-126",
+      "initiative": "Comment threads",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 1.0,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 1790.0,
+        "impact": 0.25,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.2238,
+      "impact_ratio": 4.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-127",
+      "initiative": "Custom fields",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 300.0,
+        "impact": 3.0,
+        "effort": 3.0
+      },
+      "hit": true,
+      "value_ratio": 1.125,
+      "impact_ratio": 0.6667,
+      "notes": "Beat the estimate"
+    },
+    {
+      "id": "FB-128",
+      "initiative": "Smart search",
+      "pm": "Tomas",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 3.0,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 2620.0,
+        "impact": 1.0,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.2911,
+      "impact_ratio": 3.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-129",
+      "initiative": "Mobile quick add",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 980.0,
+        "impact": 1.0,
+        "effort": 2.0
+      },
+      "hit": true,
+      "value_ratio": 0.8167,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-130",
+      "initiative": "Task dependencies",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 1.0,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 620.0,
+        "impact": 0.5,
+        "effort": 8.0
+      },
+      "hit": false,
+      "value_ratio": 0.775,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-131",
+      "initiative": "Saved views",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 0.5,
+        "confidence": 0.5,
+        "effort": 3.0
+      },
+      "actual": {
+        "reach": 2150.0,
+        "impact": 0.5,
+        "effort": 3.5
+      },
+      "hit": true,
+      "value_ratio": 1.075,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-132",
+      "initiative": "Rich text editor",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 2230.0,
+        "impact": 3.0,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.7433,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-133",
+      "initiative": "Attachments preview",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 3.0,
+        "confidence": 0.5,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 6570.0,
+        "impact": 1.0,
+        "effort": 1.5
+      },
+      "hit": false,
+      "value_ratio": 0.2737,
+      "impact_ratio": 3.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-134",
+      "initiative": "Gantt view",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 1.0,
+        "confidence": 0.8,
+        "effort": 0.5
+      },
+      "actual": {
+        "reach": 8930.0,
+        "impact": 1.0,
+        "effort": 0.5
+      },
+      "hit": true,
+      "value_ratio": 1.1162,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-135",
+      "initiative": "Slack notifications",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 800.0,
+        "impact": 2.0,
+        "confidence": 0.5,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 700.0,
+        "impact": 2.0,
+        "effort": 9.0
+      },
+      "hit": true,
+      "value_ratio": 0.875,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-136",
+      "initiative": "Mentions inbox",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 310.0,
+        "impact": 0.25,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.3875,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-137",
+      "initiative": "Undo history",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 2.0,
+        "confidence": 0.5,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 780.0,
+        "impact": 3.0,
+        "effort": 4.5
+      },
+      "hit": true,
+      "value_ratio": 0.975,
+      "impact_ratio": 0.6667,
+      "notes": "Beat the estimate"
+    },
+    {
+      "id": "FB-138",
+      "initiative": "SSO for SMB plan",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 0.5,
+        "confidence": 0.5,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 480.0,
+        "impact": 0.5,
+        "effort": 1.0
+      },
+      "hit": true,
+      "value_ratio": 1.2,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-139",
+      "initiative": "Audit log export",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 5000.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 5890.0,
+        "impact": 0.5,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.589,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-140",
+      "initiative": "Public API rate limits",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 8000.0,
+        "impact": 3.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 8950.0,
+        "impact": 3.0,
+        "effort": 2.5
+      },
+      "hit": true,
+      "value_ratio": 1.1187,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-141",
+      "initiative": "Webhooks retry",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 4.0
+      },
+      "actual": {
+        "reach": 470.0,
+        "impact": 0.5,
+        "effort": 4.5
+      },
+      "hit": false,
+      "value_ratio": 0.5875,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-142",
+      "initiative": "SCIM provisioning",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 0.5
+      },
+      "actual": {
+        "reach": 3000.0,
+        "impact": 0.5,
+        "effort": 0.5
+      },
+      "hit": false,
+      "value_ratio": 0.75,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-143",
+      "initiative": "Data residency EU",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 1200.0,
+        "impact": 1.0,
+        "confidence": 0.8,
+        "effort": 2.0
+      },
+      "actual": {
+        "reach": 1500.0,
+        "impact": 1.0,
+        "effort": 3.0
+      },
+      "hit": true,
+      "value_ratio": 1.25,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-144",
+      "initiative": "Role-based permissions",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q2",
+      "estimated": {
+        "reach": 2000.0,
+        "impact": 1.0,
+        "confidence": 0.5,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 2590.0,
+        "impact": 3.0,
+        "effort": 8.0
+      },
+      "hit": true,
+      "value_ratio": 3.885,
+      "impact_ratio": 0.3333,
+      "notes": "Beat the estimate"
+    },
+    {
+      "id": "FB-145",
+      "initiative": "Status page",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q3",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 2.0,
+        "confidence": 0.5,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 2940.0,
+        "impact": 2.0,
+        "effort": 6.0
+      },
+      "hit": true,
+      "value_ratio": 0.98,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-146",
+      "initiative": "Zapier app",
+      "pm": "Sam",
+      "team": "Platform",
+      "period": "2025-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 0.5,
+        "confidence": 0.8,
+        "effort": 6.0
+      },
+      "actual": {
+        "reach": 2370.0,
+        "impact": 0.25,
+        "effort": 7.5
+      },
+      "hit": false,
+      "value_ratio": 0.395,
+      "impact_ratio": 2.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-147",
+      "initiative": "API tokens UI",
+      "pm": "Sam",
+      "team": "Platform",
+      "period": "2026-Q1",
+      "estimated": {
+        "reach": 400.0,
+        "impact": 0.5,
+        "confidence": 1.0,
+        "effort": 1.0
+      },
+      "actual": {
+        "reach": 230.0,
+        "impact": 0.5,
+        "effort": 1.0
+      },
+      "hit": false,
+      "value_ratio": 0.575,
+      "impact_ratio": 1.0,
+      "notes": ""
+    },
+    {
+      "id": "FB-148",
+      "initiative": "AI writing assistant",
+      "pm": "Marcus",
+      "team": "Growth",
+      "period": "2026-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 3.0
+      },
+      "actual": {
+        "reach": null,
+        "impact": null,
+        "effort": null
+      },
+      "hit": null,
+      "value_ratio": null,
+      "impact_ratio": null,
+      "notes": ""
+    },
+    {
+      "id": "FB-149",
+      "initiative": "Board view",
+      "pm": "Lena",
+      "team": "Core",
+      "period": "2026-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 3.0
+      },
+      "actual": {
+        "reach": null,
+        "impact": null,
+        "effort": null
+      },
+      "hit": null,
+      "value_ratio": null,
+      "impact_ratio": null,
+      "notes": ""
+    },
+    {
+      "id": "FB-150",
+      "initiative": "Audit log search",
+      "pm": "Aiko",
+      "team": "Platform",
+      "period": "2026-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 3.0
+      },
+      "actual": {
+        "reach": null,
+        "impact": null,
+        "effort": null
+      },
+      "hit": null,
+      "value_ratio": null,
+      "impact_ratio": null,
+      "notes": ""
+    },
+    {
+      "id": "FB-151",
+      "initiative": "Annual billing reminder",
+      "pm": "Priya",
+      "team": "Growth",
+      "period": "2026-Q4",
+      "estimated": {
+        "reach": 3000.0,
+        "impact": 2.0,
+        "confidence": 0.8,
+        "effort": 3.0
+      },
+      "actual": {
+        "reach": null,
+        "impact": null,
+        "effort": null
+      },
+      "hit": null,
+      "value_ratio": null,
+      "impact_ratio": null,
+      "notes": ""
+    }
+  ],
+  "warnings": [],
+  "badge": {
+    "url": "https://img.shields.io/badge/RICE%20calibration-impact%201.7x%20over%20%C2%B7%20Brier%200.52-red",
+    "markdown": "![RICE calibration: impact 1.7x over · Brier 0.52](https://img.shields.io/badge/RICE%20calibration-impact%201.7x%20over%20%C2%B7%20Brier%200.52-red)"
+  },
+  "llm": null
+}

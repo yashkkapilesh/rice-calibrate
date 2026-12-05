@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/yashkkapilesh/rice-calibrate/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Questions and ideas
+    url: https://github.com/yashkkapilesh/rice-calibrate/discussions
+    about: Ask how to set up outcome tracking or share how your team uses the score.

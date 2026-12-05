@@ -1,0 +1,6 @@
+{
+  "name": "rice-calibrate",
+  "description": "A forecasting score for PMs. Feed it last year's RICE/ICE estimates and what actually shipped; get a Brier score, a reliability diagram, and the plain finding: \"Your team overestimates impact by 1.7×\". Per PM and per team, offline viewer, CI gate. Local, deterministic, stdlib only.",
+  "topics": ["product-management", "rice", "prioritization", "calibration", "brier-score", "forecasting", "roadmap", "estimation", "cli", "python", "github-action", "agent-skills"],
+  "homepage": ""
+}

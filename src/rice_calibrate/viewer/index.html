@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="rice-calibrate viewer: compare past RICE estimates with outcomes, offline in your browser.">
+<title>rice-calibrate: how good are your RICE estimates?</title>
+<style>/*FONTS*/
+/*STYLE*/</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="bar">
+      <b class="mark">rice-calibrate</b>
+      <span class="privacy">Runs in your browser. Nothing is uploaded or stored. <a href="#data-h">Load your CSVs</a></span>
+    </div>
+    <div class="lede">
+      <div class="text">
+        <p class="status" id="status" role="status"></p>
+        <h1 id="title">Loading</h1>
+        <p class="context" id="context"></p>
+      </div>
+      <dl class="figs" id="figs"></dl>
+      <figure class="sheet" id="sheet">
+        <svg id="plot" role="img" aria-label="Reliability diagram"></svg>
+        <figcaption id="caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="data" aria-labelledby="data-h">
+    <h2 id="data-h">Your data</h2>
+    <p class="lead-in">Two CSV exports: the estimates you made (id, pm, team, reach, impact,
+      confidence, effort) and what happened (id, actual_reach, actual_impact, actual_effort or a
+      hit column). One file with both works too.</p>
+    <div class="drop" id="drop">
+      <div class="pickers">
+        <label class="btn primary">Estimates CSV<input type="file" id="estFile" accept=".csv,.tsv,.txt,text/csv"></label>
+        <label class="btn">Outcomes CSV<input type="file" id="outFile" accept=".csv,.tsv,.txt,text/csv"></label>
+        <button type="button" class="btn" id="example">Use the example</button>
+        <button type="button" class="btn" id="download">Download JSON</button>
+      </div>
+      <p class="files" id="files"></p>
+      <p class="hint">Or drop both files here. The estimates file is the one with a confidence column.</p>
+    </div>
+    <div class="opts">
+      <label>Team name <input type="text" id="name" maxlength="60" placeholder="Your team" autocomplete="off"></label>
+      <label>A hit delivers at least <span class="inline"><input type="number" id="tolerance" min="10" max="150" step="5" value="80" inputmode="numeric"> % of the promise</span></label>
+      <label>Judge a PM from <span class="inline"><input type="number" id="minN" min="1" max="50" step="1" value="3" inputmode="numeric"> forecasts</span></label>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+  </section>
+
+  <section aria-labelledby="change-h">
+    <h2 id="change-h">What to change</h2>
+    <ul class="advice" id="advice"></ul>
+  </section>
+
+  <section aria-labelledby="pm-h" id="pmSection">
+    <h2 id="pm-h">Calibration by PM</h2>
+    <p class="lead-in">Said is average stated confidence, delivered is the share that hit. The point is better forecasts next quarter, not a league table.</p>
+    <div class="scroll"><table id="pmTable"></table></div>
+  </section>
+
+  <section aria-labelledby="bins-h">
+    <h2 id="bins-h">Said against happened</h2>
+    <div class="scroll"><table id="binTable"></table></div>
+  </section>
+
+  <section aria-labelledby="warn-h" id="warnSection" hidden>
+    <h2 id="warn-h">Rows that were skipped</h2>
+    <ul class="warn" id="warnings"></ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="lockup"><b>rice-calibrate</b><span>Part of the PM tools family</span><a href="https://github.com/yashkkapilesh/rice-calibrate">github.com/yashkkapilesh/rice-calibrate</a></p>
+  <p class="small">The same engine as the command line, running locally. Same files, same numbers.</p>
+</footer>
+<script>/*EXAMPLE*/</script>
+<script>/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
