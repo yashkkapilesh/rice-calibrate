@@ -217,7 +217,14 @@
     $("warnSection").hidden = !r.dataset.warnings.length;
   }
 
-  function showError(msg) { var e = $("error"); e.textContent = msg; e.hidden = !msg; }
+  function showError(msg) {
+    var e = $("error"); e.textContent = msg; e.hidden = !msg;
+    if (msg) {
+      state.report = null;
+      $("download").disabled = true;
+      $("status").textContent = "Results unavailable. Fix the input error to refresh the report.";
+    }
+  }
 
   function update() {
     var est = state.example ? EX.estimates : state.est;
@@ -234,6 +241,7 @@
       state.report = r;
       showError("");
       render(r);
+      $("download").disabled = false;
       $("status").textContent = state.example ? "Example data: a fictional product org's RICE estimates for four quarters" :
         "Your data: " + r.dataset.sources.join(" and ");
       var files = $("files"); files.textContent = "";
